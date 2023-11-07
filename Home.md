@@ -4,7 +4,7 @@
 SELECT name, physical_name AS currentlocation, state_desc FROM SYS.master_files WHERE database_id = DB_ID(N'#DB_NAME#')
 ### 2. 將資料庫設成離線狀態
 ALTER DATABASE #DB_NAME# SET OFFLINE WITH ROLLBACK IMMEDIATE
-3. ### 在作業系統下，將DB檔案(MDF、LDF)移到新位置
+### 3. 在作業系統下，將DB檔案(MDF、LDF)移到新位置
 
 ALTER DATABASE #DB_NAME# MODIFY FILE ( NAME = #MDF Logical Name#,FILENAME = '#MDF Physical Name#')
 ALTER DATABASE #DB_NAME# MODIFY FILE ( NAME = #LDF Logical Name#,FILENAME = '#LDF Physical Name#')
