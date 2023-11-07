@@ -6,8 +6,8 @@ SELECT name, physical_name AS currentlocation, state_desc FROM SYS.master_files 
 ALTER DATABASE #DB_NAME# SET OFFLINE WITH ROLLBACK IMMEDIATE
 ### 3. 在作業系統下，將DB檔案(MDF、LDF)移到新位置
 ### 4. 將資料庫FILENAME中指定的路徑改為新位置
-> ALTER DATABASE #DB_NAME# MODIFY FILE ( NAME = #MDF Logical Name#,FILENAME = '#MDF Physical Name#')
-> ALTER DATABASE #DB_NAME# MODIFY FILE ( NAME = #LDF Logical Name#,FILENAME = '#LDF Physical Name#')
+ALTER DATABASE #DB_NAME# MODIFY FILE ( NAME = #MDF Logical Name#,FILENAME = '#MDF Physical Name#')``
+ALTER DATABASE #DB_NAME# MODIFY FILE ( NAME = #LDF Logical Name#,FILENAME = '#LDF Physical Name#')
 ### 5. 將資料庫設成上線狀態
 ALTER DATABASE #DB_NAME# SET ONLINE
 ## 方法2
