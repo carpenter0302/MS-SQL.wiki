@@ -5,5 +5,5 @@ DBCC SQLPERF(logspace)
 USE #DATABASE#<br>
 select name from sys.database_files where type = 1
 
-### 壓縮log檔
+### 壓縮ldf檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
