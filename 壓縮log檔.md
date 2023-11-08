@@ -1,7 +1,7 @@
 ### 提供所有資料庫如何使用交易記錄空間的統計資料
-`SET NOCOUNT ON`
-`DECLARE @tLogSize TABLE`
-`(DBName sysname, logsize float, used float, status int)`
+SET NOCOUNT ON<br>
+DECLARE @tLogSize TABLE<br>
+(DBName sysname, logsize float, used float, status int)<br>
 
 `INSERT INTO @tLogSize`
 `EXECUTE ('DBCC SQLPERF(LOGSPACE)')`
