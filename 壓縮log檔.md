@@ -1,5 +1,15 @@
 ### 提供所有資料庫如何使用交易記錄空間的統計資料
-DBCC SQLPERF(logspace)
+`SET NOCOUNT ON`
+`DECLARE @tLogSize TABLE`
+`(DBName sysname, logsize float, used float, status int)`
+
+`INSERT INTO @tLogSize`
+`EXECUTE ('DBCC SQLPERF(LOGSPACE)')`
+
+`SELECT DBName '資料庫', logsize N'交易記錄檔整體使用的硬碟空間(MB)',`
+`used N'交易記錄檔使用率'`
+`FROM @tLogSize`
+`ORDER BY 2 DESC`
 
 ### 查詢 ldf file Logic Name
 USE #DATABASE#<br>
