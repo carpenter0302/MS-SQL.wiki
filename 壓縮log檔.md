@@ -1,4 +1,4 @@
-### 提供所有資料庫如何使用交易記錄空間的統計資料
+### 1. 提供所有資料庫如何使用交易記錄空間的統計資料
 SET NOCOUNT ON<br>
 DECLARE @tLogSize TABLE<br>
 (DBName sysname, logsize float, used float, status int)<br>
@@ -10,9 +10,9 @@ SELECT DBName '資料庫', logsize N'交易記錄檔整體使用的硬碟空間(
 FROM @tLogSize<br>
 ORDER BY 2 DESC<br>
 
-### 查詢 ldf file Logic Name
+### 2. 查詢 ldf file Logic Name
 USE #DATABASE#<br>
 SELECT name FROM sys.database_files WHERE type = 1
 
-### 壓縮ldf檔
+### 3. 壓縮ldf檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
