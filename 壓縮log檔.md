@@ -3,7 +3,7 @@ DBCC SQLPERF(logspace)
 
 ### 查詢 ldf file Logic Name
 USE #DATABASE#<br>
-select name from sys.database_files where type = 1
+SELECT name FROM sys.database_files WHERE type = 1
 
 ### 壓縮ldf檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
