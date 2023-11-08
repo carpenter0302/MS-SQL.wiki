@@ -2,14 +2,13 @@
 SET NOCOUNT ON<br>
 DECLARE @tLogSize TABLE<br>
 (DBName sysname, logsize float, used float, status int)<br>
-
-`INSERT INTO @tLogSize`
-`EXECUTE ('DBCC SQLPERF(LOGSPACE)')`
-
-`SELECT DBName '資料庫', logsize N'交易記錄檔整體使用的硬碟空間(MB)',`
-`used N'交易記錄檔使用率'`
-`FROM @tLogSize`
-`ORDER BY 2 DESC`
+<br>
+INSERT INTO @tLogSize<br>
+EXECUTE ('DBCC SQLPERF(LOGSPACE)')<br>
+<br>
+SELECT DBName '資料庫', logsize N'交易記錄檔整體使用的硬碟空間(MB)',used N'交易記錄檔使用率'<br>
+FROM @tLogSize<br>
+ORDER BY 2 DESC<br>
 
 ### 查詢 ldf file Logic Name
 USE #DATABASE#<br>
