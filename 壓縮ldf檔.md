@@ -6,7 +6,7 @@ DECLARE @tLogSize TABLE<br>
 INSERT INTO @tLogSize<br>
 EXECUTE ('DBCC SQLPERF(LOGSPACE)')<br>
 <br>
-SELECT DBName '資料庫', ROUND(logsize,0) N'交易記錄檔整體使用的硬碟空間(MB)',ROUND(used,1) N'交易記錄檔使用率'<br>
+SELECT DBName '資料庫', ROUND(logsize,1) N'交易記錄檔整體使用的硬碟空間(MB)',ROUND(used,0) N'交易記錄檔使用率'<br>
 FROM @tLogSize<br>
 ORDER BY 2 DESC<br>
 
