@@ -11,3 +11,7 @@ GO<br>
 >確認Certificate<br>
 SELECT name, pvt_key_encryption_type_desc, issuer_name FROM sys.certificates WHERE issuer_name = 'TDECertificate';
 ### 3. 建立資料庫加密金鑰 (DEK)
+USE #DB#;<br>
+GO<br>
+CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = AES_256 ENCRYPTION BY SERVER CERTIFICATE #憑證名稱#;<br>
+GO
