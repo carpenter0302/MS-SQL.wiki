@@ -22,3 +22,5 @@ ALTER DATABASE #DB#<br>
 SET ENCRYPTION ON;<br>
 GO<br>
 >確認TDE是否已經啟用了
+USE #DB#;<br>
+GO<br>
