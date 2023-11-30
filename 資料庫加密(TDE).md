@@ -26,3 +26,4 @@ USE #DB#;<br>
 GO<br>
 SELECT DB_NAME(database_id)db_name, encryption_state, key_algorithm, key_length, encryptor_type<br>
 FROM sys.dm_database_encryption_keys;
+### 5. 備份資料庫主要金鑰 (SMK)
