@@ -21,6 +21,8 @@ GO<br>
 ALTER DATABASE #DB#<br>
 SET ENCRYPTION ON;<br>
 GO<br>
->確認TDE是否已經啟用了
+>確認TDE是否已經啟用了 (Encryption State: 1 = OFF, 2 = ON)<br>
 USE #DB#;<br>
 GO<br>
+SELECT DB_NAME(database_id)db_name, encryption_state, key_algorithm, key_length, encryptor_type<br>
+FROM sys.dm_database_encryption_keys;
