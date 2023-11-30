@@ -1,11 +1,12 @@
-### 1.建立資料庫主要金鑰 (DMK)
+### 1. 建立資料庫主要金鑰 (DMK)
 USE master;<br>
 GO<br>
 CREATE MASTER KEY ENCRYPTION BY PASSWORD = '#密碼#';<br>
-GO<br>
-`確認DMK`<br>
+GO
+===<br>
+確認DMK<br>
 SELECT name, algorithm_desc FROM sys.symmetric_keys;
 
-### 2.建立憑證 (Certificate)
+### 2. 建立憑證 (Certificate)
 CREATE CERTIFICATE #憑證名稱# WITH SUBJECT = 'TDECertificate';<br>
 GO<br>
