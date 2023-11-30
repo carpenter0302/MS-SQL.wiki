@@ -3,13 +3,11 @@ USE master;<br>
 GO<br>
 CREATE MASTER KEY ENCRYPTION BY PASSWORD = '#密碼#';<br>
 GO<br>
-
 >確認DMK<br>
 SELECT name, algorithm_desc FROM sys.symmetric_keys;
-
 ### 2. 建立憑證 (Certificate)
 CREATE CERTIFICATE #憑證名稱# WITH SUBJECT = 'TDECertificate';<br>
 GO<br>
 >確認Certificate<br>
 SELECT name, pvt_key_encryption_type_desc, issuer_name FROM sys.certificates WHERE issuer_name = 'TDECertificate';
-3. 
+### 3. 建立資料庫加密金鑰 (DEK)
