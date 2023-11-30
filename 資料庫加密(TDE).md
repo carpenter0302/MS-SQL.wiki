@@ -4,7 +4,7 @@ GO<br>
 CREATE MASTER KEY ENCRYPTION BY PASSWORD = '#密碼#';<br>
 GO<br>
 
->>確認DMK<br>
+>確認DMK<br>
 SELECT name, algorithm_desc FROM sys.symmetric_keys;
 
 ### 2. 建立憑證 (Certificate)
