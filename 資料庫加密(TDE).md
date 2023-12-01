@@ -40,8 +40,8 @@ TO FILE = D:\SQLBU\DMK.key<br>
 ENCRYPTION BY PASSWORD = '#密碼#';
 ### 7. 備份憑證
 BACKUP CERTIFICATE #憑證名稱# <br>
-TO FILE = D:\SQLBU\TDECERT.cer'<br>
+TO FILE = 'D:\SQLBU\TDECERT.cer'<br>
 WITH PRIVATE KEY (<br>
-FILE = D:\SQLBU\TDECERT.key'<br>
+FILE = 'D:\SQLBU\TDECERT.key',<br>
 ENCRYPTION BY PASSWORD = '#密碼#'<br>
 );
