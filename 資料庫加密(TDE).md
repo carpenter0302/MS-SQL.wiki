@@ -31,8 +31,7 @@ FROM sys.dm_database_encryption_keys;
 ### 5. 備份服務主要金鑰 (SMK)
 USE master;<br>
 GO<br>
-BACKUP SERVICE MASTER KEY<br>
-TO FILE = 'D:\SQLBU\SMK.key'<br>
+BACKUP SERVICE MASTER KEY TO FILE = 'D:\SQLBU\SMK.key'<br>
 ENCRYPTION BY PASSWORD = '#密碼#';
 ### 6. 備份資料庫主要金鑰 (DMK)
 BACKUP MASTER KEY<br>
