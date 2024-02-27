@@ -9,7 +9,7 @@ GO
 SELECT * FROM  SYS.TABLE <br>
 ORDER BY modify_date DESC
 ### MDF空間 vs D槽空間
-今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間<br>
+* 今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間<br>
 SELECT db_name() database_name,c.groupname filegroup_name, <br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.size)/128.000,2)) [Allocated space(MB)], <br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.maxsize)/128.000,2)) [Max Allocate space(MB)],<br>
@@ -24,4 +24,5 @@ FROM dbo.sysfiles a (NOLOCK)<br>
 JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid<br>
 ) c<br>
 GROUP BY c.groupname<br>
-
+* Max Allocate space(MB)欄位如果是`NULL`表示該MDF檔大小沒有設上限，因此看D槽空間<br>
+* Max Allocate space(MB)欄位如果`有值`表示該MDF檔大小有設上限，因此看該值<br>
