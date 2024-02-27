@@ -9,7 +9,7 @@ GO
 SELECT * FROM  SYS.TABLE <br>
 ORDER BY modify_date DESC
 ### MDF空間 vs D槽空間
-今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間
+今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間<br>
 select db_name() database_name,c.groupname filegroup_name, <br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.size)/128.000,2)) [Allocated space(MB)], <br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.maxsize)/128.000,2)) [Max Allocate space(MB)],<br>
