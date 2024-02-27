@@ -8,3 +8,4 @@ GO
 ### 可查看TABLE創建時間
 SELECT * FROM  SYS.TABLE <br>
 ORDER BY modify_date DESC
+### MDF空間 vs D槽空間
