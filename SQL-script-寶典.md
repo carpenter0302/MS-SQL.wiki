@@ -10,18 +10,18 @@ SELECT * FROM  SYS.TABLE <br>
 ORDER BY modify_date DESC
 ### MDF空間 vs D槽空間
 今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間<br>
-select db_name() database_name,c.groupname filegroup_name, <br>
+SELECT db_name() database_name,c.groupname filegroup_name, <br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.size)/128.000,2)) [Allocated space(MB)], <br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.maxsize)/128.000,2)) [Max Allocate space(MB)],<br>
 CONVERT (Decimal(15,2),ROUND(SUM(c.sizeused)/128.000,2)) [Used space(MB)],<br>
 CONVERT (Decimal(15,2),CAST(SUM(c.sizeused) AS FLOAT)/CAST(SUM(c.maxsize) AS FLOAT))*100 [Percent Used]<br>
-from
-(
-select b.groupname,a.name,a.filename,a.size,case when a.maxsize=-1 and a.growth=0 then a.size
-	 when a.maxsize=-1 and a.growth<>0 then NULL
-	 when a.maxsize<>-1 then a.maxsize end maxsize,FILEPROPERTY(a.Name,'SpaceUsed') sizeused
-FROM dbo.sysfiles a (NOLOCK)
-JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid
-) c
-group by c.groupname
-`
+FROM<br>
+(<br>
+SELECT b.groupname,a.name,a.filename,a.size,case when a.maxsize=-1 and a.growth=0 then a.size<br>
+	 when a.maxsize=-1 and a.growth<>0 then NULL<br>
+	 when a.maxsize<>-1 then a.maxsize end maxsize,FILEPROPERTY(a.Name,'SpaceUsed') sizeused<br>
+FROM dbo.sysfiles a (NOLOCK)<br>
+JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid<br>
+) c<br>
+group by c.groupname<br>
+
