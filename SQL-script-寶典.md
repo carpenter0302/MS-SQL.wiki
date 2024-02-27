@@ -23,5 +23,5 @@ SELECT b.groupname,a.name,a.filename,a.size,case when a.maxsize=-1 and a.growth=
 FROM dbo.sysfiles a (NOLOCK)<br>
 JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid<br>
 ) c<br>
-group by c.groupname<br>
+GROUP BY c.groupname<br>
 
