@@ -6,3 +6,8 @@ $path = "\\10.22.33.19\dbs_sqldbbak\TYCEAPDB03\FDCDB"
  foreach ( $item in $items ) {
     echo "RESTORE LOG [FDCDB] FROM  DISK = N'$path\$item' WITH  FILE = 1,  NORECOVERY,  NOUNLOAD,  STATS = 10"
  } 
+### 3. 移除舊複本
+### 4. add replica to BAG (UI)
+
+## 查看還原中的進度
+SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE session_id = 55
