@@ -1,7 +1,7 @@
 ### 1. 完整還原
 RESTORE DATABASE [FDCDB] FROM  DISK = N'\\10.xx.xx.xx\dbs_sqldbbak\TYCEAPDB03\FDCDB\FDCDB_backup.bak' WITH  FILE = 1,  NORECOVERY,  NOUNLOAD,  REPLACE,  STATS = 5
 ### 2. 交易還原(用powershell產出還原SQL)
-$path = "\\10.22.33.19\dbs_sqldbbak\TYCEAPDB03\FDCDB"
+$path = "\\10.xx.xx.xx\dbs_sqldbbak\TYCEAPDB03\FDCDB"
  $items = Get-ChildItem -Path $path -File FDCDB_backup_2024_05_31_*.trn | Sort-Object
  foreach ( $item in $items ) {
     echo "RESTORE LOG [FDCDB] FROM  DISK = N'$path\$item' WITH  FILE = 1,  NORECOVERY,  NOUNLOAD,  STATS = 10"
