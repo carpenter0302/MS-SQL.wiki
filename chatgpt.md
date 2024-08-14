@@ -61,5 +61,5 @@ endlocal
 git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt<br>
 
 @echo off<br>
-start "" "C:\Program Files\Git\git-bash.exe"<br>
+start "" "C:\Program Files\Git\git-bash.exe" -c "git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt"
 
