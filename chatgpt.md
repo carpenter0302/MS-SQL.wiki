@@ -1,6 +1,6 @@
 ### 1.將 C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt 複製至 C:\Users\AD帳號名稱\Documents
 # certnew.cer的內容
------BEGIN CERTIFICATE-----
+-----BEGIN CERTIFICATE-----<d>
 MIIFuTCCBKGgAwIBAgITewAABK7n1c0A8wQCJQAAAAAErjANBgkqhkiG9w0BAQsF
 ADBEMRMwEQYKCZImiZPyLGQBGRYDY29tMRowGAYKCZImiZPyLGQBGRYKd2luZm91
 bmRyeTERMA8GA1UEAxMId2luLXJvb3QwHhcNMjQwNzI2MDI0NTM2WhcNMjUwNzI2
