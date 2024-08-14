@@ -58,4 +58,8 @@ echo %text% >> "%destination%"<br>
 endlocal
 
 ### 3.打開 Git Bash，記得要兩個\
-git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt
+git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt<br>
+
+@echo off<br>
+start "" "C:\Program Files\Git\git-bash.exe"<br>
+
