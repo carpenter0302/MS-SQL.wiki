@@ -49,11 +49,11 @@ set "source=C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt"<br>
 set "destination=C:\Users\AD帳號名稱\Documents\ca-bundle.crt"<br>
 set "text=MIIFuTCCBKG"<br>
 
-:: Copy the file
-copy "%source%" "%destination%"
+:: Copy the file<br>
+copy "%source%" "%destination%"<br>
 
-:: Append the text to the file
-echo %text% >> "%destination%"
+:: Append the text to the file<br>
+echo %text% >> "%destination%"<br>
 
 endlocal
 
