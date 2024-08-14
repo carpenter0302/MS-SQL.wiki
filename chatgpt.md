@@ -1,6 +1,6 @@
 ### 1.將 C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt 複製至 C:\Users\AD帳號名稱\Documents
 
-@echo off
+@echo off<br>
 copy "C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt" "C:\Users\AD帳號名稱\Documents"
 
 # certnew.cer的內容
