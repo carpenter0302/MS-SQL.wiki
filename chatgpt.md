@@ -45,9 +45,9 @@ d9UAwlXjNRThvNVkUvV7j2MEdH+jkr8DCqppelE=<br>
 @echo off<br>
 setlocal
 
-set "source=C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt"
-set "destination=C:\Users\AD帳號名稱\Documents\ca-bundle.crt"
-set "text=MIIFuTCCBKG"
+set "source=C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt"<br>
+set "destination=C:\Users\AD帳號名稱\Documents\ca-bundle.crt"<br>
+set "text=MIIFuTCCBKG"<br>
 
 :: Copy the file
 copy "%source%" "%destination%"
