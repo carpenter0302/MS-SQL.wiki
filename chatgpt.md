@@ -42,7 +42,7 @@ d9UAwlXjNRThvNVkUvV7j2MEdH+jkr8DCqppelE=<br>
 ### 2.用記事本編輯 C:\Users\AD帳號名稱\Documents\ca-bundle.crt ，把剛才複製的內容貼到最後
 
 
-@echo off
+@echo off<br>
 setlocal
 
 set "source=C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt"
