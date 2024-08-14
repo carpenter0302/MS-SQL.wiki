@@ -1,4 +1,4 @@
-1.將 C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt 複製至 C:\Users\AD帳號名稱\Documents
+### 1.將 C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt 複製至 C:\Users\AD帳號名稱\Documents
 certnew.cer的內容
 -----BEGIN CERTIFICATE-----
 MIIFuTCCBKGgAwIBAgITewAABK7n1c0A8wQCJQAAAAAErjANBgkqhkiG9w0BAQsF
@@ -34,6 +34,6 @@ BXAHIjKPnUXP1hjVF48659R916SI2fcOHk7vMaFZUH/T9EblMyH8opX+nF55uqGc
 d9UAwlXjNRThvNVkUvV7j2MEdH+jkr8DCqppelE=
 -----END CERTIFICATE-----
 
-2.用記事本編輯 C:\Users\AD帳號名稱\Documents\ca-bundle.crt ，把剛才複製的內容貼到最後
-3.打開 Git Bash，記得要兩個\
+### 2.用記事本編輯 C:\Users\AD帳號名稱\Documents\ca-bundle.crt ，把剛才複製的內容貼到最後
+### 3.打開 Git Bash，記得要兩個\
 git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt
