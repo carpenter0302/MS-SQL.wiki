@@ -65,3 +65,9 @@ git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bund
 @echo off<br>
 start "" "C:\Program Files\Git\git-bash.exe" -c "git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt"
 
+
+### 4.回家作業
+text1~text10<br>
+echo %text1% >> D:\ca-bundle.crt
+
+
