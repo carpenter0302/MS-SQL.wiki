@@ -55,6 +55,8 @@ copy "%source%" "%destination%"<br>
 :: Append the text to the file<br>
 echo %text% >> "%destination%"<br>
 
+echo %text1% >> D:\ca-bundle.crt<br>
+
 endlocal
 
 ### 3.打開 Git Bash，記得要兩個\
