@@ -74,4 +74,8 @@ echo %text1% >> D:\ca-bundle.crt<br>
 用迴圈方式把這三個變數寫在D:\ca-bundle.crt的最後，一變數一行，
 寫成bat檔
 
+for %%i in (text1 text2 text3) do (<br>
+    echo !%%i! >> "%filePath%"<br>
+)
+
 
