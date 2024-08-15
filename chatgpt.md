@@ -68,6 +68,10 @@ start "" "C:\Program Files\Git\git-bash.exe" -c "git config --global http.sslCAI
 
 ### 4.回家作業
 text1~text10<br>
-echo %text1% >> D:\ca-bundle.crt
+echo %text1% >> D:\ca-bundle.crt<br>
+
+有三個變數，text1、text2、text3值分別是1111、2222、3333
+用迴圈方式把這三個變數寫在D:\ca-bundle.crt的最後，一變數一行
+寫成bat檔
 
 
