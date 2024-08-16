@@ -33,7 +33,7 @@ start "" "C:\Program Files\Git\git-bash.exe" -c "git config --global http.sslCAI
 
 
 ### 4.回家作業
-1.把tpedbsgit01.crt放到C:\Users\username\Documents\
-2.tpedbsgit01.crt的內容寫入C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt的最後面
+1.把tpedbsgit01.crt放到C:\Users\%username%\Documents\
+2.tpedbsgit01.crt的內容共有10行字串，每一行分別寫入C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt的最後面
 
 
