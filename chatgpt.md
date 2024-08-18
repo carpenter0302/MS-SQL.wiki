@@ -33,7 +33,17 @@ start "" "C:\Program Files\Git\git-bash.exe" -c "git config --global http.sslCAI
 
 
 ### 4.回家作業
-1.把tpedbsgit01.crt放到C:\Users\%username%\Documents\
+1.把tpedbsgit01.crt放到C:\Users\%username%\Documents\<br>
+
+
+:: 設置源文件和目標目錄<br>
+set "sourceFile=tpedbsgit01.crt"<br>
+set "destinationDir=C:\Users\%username%\Documents"<br>
+
+:: 複製文件到目標目錄<br>
+copy "%sourceFile%" "%destinationDir%\"<br>
+
+
 2.tpedbsgit01.crt的內容共有10行字串，每一行分別寫入C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt的最後面
 
 
