@@ -28,3 +28,7 @@ GROUP BY c.groupname<br>
 * Max Allocate space(MB)欄位如果`有值`表示該MDF檔大小有設上限，因此看該值<br>
 ### 新建的 DB 一定要先做完整備份才能做交易備份
 * 錯訊 : BACKUP LOG cannot be performed because there is no current database backup
+### 查看執行中的SQL進度
+SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE'
+
+
