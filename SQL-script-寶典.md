@@ -26,3 +26,5 @@ JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid<br>
 GROUP BY c.groupname<br>
 * Max Allocate space(MB)欄位如果是`NULL`表示該MDF檔大小沒有設上限，因此看D槽空間<br>
 * Max Allocate space(MB)欄位如果`有值`表示該MDF檔大小有設上限，因此看該值<br>
+### 新建的 DB 一定要先做完整備份才能做交易備份
+* 錯訊 : BACKUP LOG cannot be performed because there is no current database backup
