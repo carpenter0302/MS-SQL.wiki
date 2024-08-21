@@ -1,34 +1,14 @@
-### 1.將 C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt 複製至 C:\Users\AD帳號名稱\Documents
+### 1.查看 SQL Server 帳戶名稱
+打開 MMC > SQL SERVER組態管理員 > SQL SERVER 服務 > SQL SERVER (MSSQLSERVER) > 右鍵`內容`
+### 2.打開 Git Bash，記得要兩個\
+
+### 3.檢視 SQL Server 是不是用 SSL 來連線
+SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
 
 
-
-
-### 2.用記事本編輯 C:\Users\AD帳號名稱\Documents\ca-bundle.crt ，把剛才複製的內容貼到最後
-
-
-
-
-endlocal
 
 ### 3.打開 Git Bash，記得要兩個\
 git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt<br>
 
-@echo off<br>
-start "" "C:\Program Files\Git\git-bash.exe" -c "git config --global http.sslCAInfo C:\\Users\\AD帳號名稱\\Documents\\ca-bundle.crt"
-
-
-### 4.回家作業
-1.把tpedbsgit01.crt放到C:\Users\%username%\Documents\<br>
-
-
-:: 設置源文件和目標目錄<br>
-set "sourceFile=tpedbsgit01.crt"<br>
-set "destinationDir=C:\Users\%username%\Documents"<br>
-
-:: 複製文件到目標目錄<br>
-copy "%sourceFile%" "%destinationDir%\"<br>
-
-
-2.tpedbsgit01.crt的內容共有10行字串，每一行分別寫入C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt的最後面
 
 
