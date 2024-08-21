@@ -30,5 +30,7 @@ GROUP BY c.groupname<br>
 * 錯訊 : BACKUP LOG cannot be performed because there is no current database backup
 ### 查看執行中的SQL進度
 SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE'
+### 檢視 SQL Server 是不是用 SSL 來連線
+SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
 
 
