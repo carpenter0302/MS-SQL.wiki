@@ -1,27 +1,12 @@
 ### 1.將 C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt 複製至 C:\Users\AD帳號名稱\Documents
 
-@echo off<br>
-copy "C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt" "C:\Users\AD帳號名稱\Documents"
 
 
 
 ### 2.用記事本編輯 C:\Users\AD帳號名稱\Documents\ca-bundle.crt ，把剛才複製的內容貼到最後
 
 
-@echo off<br>
-setlocal
 
-set "source=C:\Program Files\Git\usr\ssl\certs\ca-bundle.crt"<br>
-set "destination=C:\Users\AD帳號名稱\Documents\ca-bundle.crt"<br>
-set "text=MIIFuTCCBKG"<br>
-
-:: Copy the file<br>
-copy "%source%" "%destination%"<br>
-
-:: Append the text to the file<br>
-echo %text% >> "%destination%"<br>
-
-echo %text1% >> D:\ca-bundle.crt<br>
 
 endlocal
 
