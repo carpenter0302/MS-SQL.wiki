@@ -1,4 +1,4 @@
-# ldf的壓縮步驟
+## ldf的壓縮步驟
 ### 1. 提供所有資料庫如何使用交易記錄空間的統計資料
 SET NOCOUNT ON<br>
 DECLARE @tLogSize TABLE<br>
