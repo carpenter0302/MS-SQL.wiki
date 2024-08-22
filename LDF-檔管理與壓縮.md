@@ -1,7 +1,7 @@
-## ldf的介紹
-* 所有的資料庫交易紀錄，一定都先寫入ldf再寫入mdf
+## LDF 的介紹
+* 所有的資料庫交易紀錄，一定都先寫入 LDF 再寫入 MDF
 
-## ldf的壓縮步驟
+## LDF 的壓縮步驟
 ### 1. 提供所有資料庫如何使用交易記錄空間的統計資料
 SET NOCOUNT ON<br>
 DECLARE @tLogSize TABLE<br>
@@ -14,9 +14,9 @@ SELECT DBName '資料庫', ROUND(logsize,1) N'交易記錄檔整體使用的硬�
 FROM @tLogSize<br>
 ORDER BY 2 DESC<br>
 
-### 2. 查詢 ldf file Logic Name
+### 2. 查詢 LDF file Logic Name
 USE #DATABASE#<br>
 SELECT name FROM sys.database_files WHERE type = 1
 
-### 3. 壓縮ldf檔
+### 3. 壓縮 LDF 檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
