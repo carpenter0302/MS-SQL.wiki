@@ -4,9 +4,7 @@ SELECT
     mf.name AS FileName,
     mf.type_desc AS FileType,
     mf.physical_name AS PhysicalFileName,
-    CAST(ROUND(mf.size * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS SizeMB,
-    CAST(ROUND(FILEPROPERTY(mf.name, 'SpaceUsed') * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS UsedSpaceMB,
-    CAST(ROUND((mf.size - FILEPROPERTY(mf.name, 'SpaceUsed')) * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS FreeSpaceMB
+    CAST(ROUND(mf.size * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS SizeMB
 FROM 
     sys.master_files mf
 INNER JOIN 
