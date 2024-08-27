@@ -9,8 +9,7 @@ SELECT
     END AS FileType,
     mf.physical_name AS PhysicalFileName,
     CAST(ROUND(mf.size * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS SizeMB,
-    CAST(ROUND(FILEPROPERTY(mf.name, 'SpaceUsed') * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS UsedSpaceMB,
-    CAST(ROUND((mf.size - FILEPROPERTY(mf.name, 'SpaceUsed')) * 8.0 / 1024, 2) AS NUMERIC(18,2)) AS FreeSpaceMB
+    CONVERT(varchar(19), GETDATE(),120)  AS CreateTime
 FROM 
     sys.master_files mf
 INNER JOIN 
@@ -18,6 +17,11 @@ INNER JOIN
 WHERE 
     mf.type IN (0, 1) -- 0 = Data file, 1 = Log file
 ORDER BY 
-    db.name, FileType;
+    db.name, mf.type_desc;
 
+
+
+### --------
+DELETE FROM [dbo].[DatabaseFileSize] 
+WHERE CreateTime < DATEADD(dd,-30,GETDATE()) ;
 
