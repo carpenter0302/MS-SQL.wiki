@@ -1,8 +1,8 @@
 INSERT INTO DatabaseFileSize (DatabaseName, FileName, FileType, PhysicalFileName, SizeMB, CreateTime)<br>
-SELECT 
-    db.name AS DatabaseName,
-    mf.name AS FileName,
-    CASE 
+SELECT <br>
+    db.name AS DatabaseName,<br>
+    mf.name AS FileName,<br>
+    CASE <br>
         WHEN mf.type_desc = 'ROWS' THEN 'MDF'
         WHEN mf.type_desc = 'LOG' THEN 'LDF'
         ELSE mf.type_desc
