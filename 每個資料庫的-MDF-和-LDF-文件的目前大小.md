@@ -1,4 +1,4 @@
-INSERT INTO DatabaseFileSize (DatabaseName, FileName, FileType, PhysicalFileName, SizeMB, CreateTime)
+INSERT INTO DatabaseFileSize (DatabaseName, FileName, FileType, PhysicalFileName, SizeMB, CreateTime)<br>
 SELECT 
     db.name AS DatabaseName,
     mf.name AS FileName,
