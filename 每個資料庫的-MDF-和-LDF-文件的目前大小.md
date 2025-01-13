@@ -1,4 +1,4 @@
-INSERT INTO DatabaseFileSize (DatabaseName, FileName, FileType, PhysicalFileName, SizeMB, CreateTime)<br>
+`INSERT INTO DatabaseFileSize (DatabaseName, FileName, FileType, PhysicalFileName, SizeMB, CreateTime)<br>
 SELECT <br>
     db.name AS DatabaseName,<br>
     mf.name AS FileName,<br>
@@ -18,7 +18,7 @@ WHERE
     mf.type IN (0, 1) -- 0 = Data file, 1 = Log file
 ORDER BY 
     db.name, mf.type_desc;
-
+`
 
 
 ### --------
