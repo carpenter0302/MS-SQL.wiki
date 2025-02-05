@@ -1,4 +1,3 @@
-
 ### 釐清觀念
 * 搬移DB使用MDF檔
 * 還原DB使用BAK檔
@@ -30,7 +29,5 @@ SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE com
 ### 檢視 SQL Server 是不是用 SSL 來連線
 SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
 
-### whoisactive 說明
-並不是所有的 update、insert 都會產生交易紀錄，當[tran_log_writes]顯示 NULL 代表 update、insert 的 where值是空的，並沒有任何資料被更新。
 
 
