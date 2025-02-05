@@ -1,6 +1,4 @@
-### 查尋資料庫的復原模式
-SELECT name DB, recovery_model_desc RecoveryModel<br>
-FROM sys.databases;<br>
+
 ### 釐清觀念
 * 搬移DB使用MDF檔
 * 還原DB使用BAK檔
@@ -31,5 +29,8 @@ GROUP BY c.groupname<br>
 SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE'
 ### 檢視 SQL Server 是不是用 SSL 來連線
 SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
+
+### whoisactive 說明
+[tran_log_writes]
 
 
