@@ -22,3 +22,23 @@ SELECT name FROM sys.database_files WHERE type = 1
 
 ### 3. 壓縮 LDF 檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
+## 查找每張 table 的 log 數量
+WITH LogUsage AS ( <br>
+    SELECT  <br>
+        [Transaction ID] AS TransactionID, <br>
+        [AllocUnitId] AS AllocUnitID, <br>
+        COUNT(*) AS LogRecords <br>
+    FROM sys.fn_dblog(NULL, NULL) <br>
+    WHERE [AllocUnitId] IS NOT NULL <br>
+    GROUP BY [Transaction ID], [AllocUnitId] <br>
+) <br>
+SELECT  <br>
+    o.name AS TableName, <br>
+    ISNULL(SUM(lu.LogRecords), 0) AS LogRecordCount <br>
+FROM LogUsage lu <br>
+JOIN sys.allocation_units au ON lu.AllocUnitID = au.allocation_unit_id <br>
+JOIN sys.partitions p ON au.container_id = p.hobt_id <br>
+JOIN sys.objects o ON p.object_id = o.object_id <br>
+WHERE o.type = 'U' <br>
+GROUP BY o.name <br>
+ORDER BY LogRecordCount DESC; <br>
