@@ -22,7 +22,7 @@ SELECT name FROM sys.database_files WHERE type = 1
 
 ### 3. 壓縮 LDF 檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
-## 查找每張 table 的 log 數量
+## 顯示每張 Table 的 log 數量
 WITH LogUsage AS ( <br>
     SELECT  <br>
         [Transaction ID] AS TransactionID, <br>
