@@ -32,7 +32,6 @@ SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
 SELECT name, size * 8 / 1024 AS Size_MB, <br>
        FILEPROPERTY(name, 'SpaceUsed') * 8 / 1024 AS Used_MB<br>
 FROM sys.master_files<br>
-WHERE database_id = DB_ID('MyDatabase');<br>
 
 
 
