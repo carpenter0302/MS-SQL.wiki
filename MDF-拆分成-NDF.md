@@ -1,5 +1,5 @@
 ### 情境
-一個叫 MLB_Players 的資料庫，資料表叫 Players_Stats，其中有個欄位叫 year 以 INT 型態存放。把2022的資料拆分存放在 ndf
+一個叫 MLB_Players 的資料庫，資料表叫 Players_Stats，其中有個欄位叫 Year 以 INT 型態存放。把2022的資料拆分存放在 ndf
 
 ## 1. 建立新的檔案群組 (名稱:FG_2022)
 `ALTER DATABASE MLB_Players` <br>
@@ -39,11 +39,11 @@ TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是�
  `PlayerID INT PRIMARY KEY,` <br>
  `Name NVARCHAR (50),` <br>
  `Team  NVARCHAR (30),` <br>
- `year INT` <br>
+ `Year INT` <br>
 `)` <br>
 `ON Scheme_YearRange (year);`
 
 ## 6. 將2022年的資料搬到 NDF
-`INSERT INTO Players_Stats_Partition (....,year)`<br>
-`SELECT PlayerID, Name, Team, year FROM Players_Stats;`
+`INSERT INTO Players_Stats_Partition (PlayerID, Name, Team, Year)`<br>
+`SELECT PlayerID, Name, Team, Year FROM Players_Stats;`
 
