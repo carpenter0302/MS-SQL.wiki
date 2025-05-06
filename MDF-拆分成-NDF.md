@@ -17,7 +17,7 @@
 `)` <br>
 `TO FILEGROUP FG_2022;`
 
-## 3. 建立名叫:Function_YearRange 的 Partition Function
+## 3. 建立 Partition Function (名稱:Function_YearRange)
 `CREATE PARTITION FUNCTION Function_YearRange (INT)`<br>
 `AS RANGE LEFT FOR VALUES (2021,2022);`<br>
 ### 觀念:
@@ -27,14 +27,14 @@ Partition 1 : <= 2021<br>
 Partition 2 : == 2022<br>
 Partition 3 : >= 2023<br>
 
-## 4. 建立名叫:Scheme_YearRange 的 Partition Scheme
+## 4. 建立 Partition Scheme (名稱:Scheme_YearRange)
 `CREATE PARTITION SCHEME Scheme_YearRange` <br>
 `AS PARTITION Function_YearRange` <br>
 `TO ([PRIMARY],FG_2022,[PRIMARY]);` <br>
 ### 觀念:
 TO (,,) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
-## 5. 建立 Partition Table 並將資料搬過去，Partition Table 的結構要與原始的表一致
+## 5. 建立 Partition Table (名稱:Players_Stats_Partition) 並將資料搬過去，Partition Table 的結構要與原始的表一致
 `CREATE TABLE Players_Stats_Partition (` <br>
  `.` <br>
  `.` <br>
