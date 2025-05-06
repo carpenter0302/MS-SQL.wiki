@@ -36,14 +36,14 @@ TO (,,) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前�
 
 ## 5. 建立 Partition Table (名稱:Players_Stats_Partition)，結構要與原始的表一致
 `CREATE TABLE Players_Stats_Partition (` <br>
- `.` <br>
- `.` <br>
- `.` <br>
+ `PlayerID INT PRIMARY KEY,` <br>
+ `Name NVARCHAR (50),` <br>
+ `Team  NVARCHAR (30),` <br>
  `year INT` <br>
 `)` <br>
 `ON Scheme_YearRange (year);`
 
 ## 6. 將2022年的資料搬到 NDF
 `INSERT INTO Players_Stats_Partition (....,year)`<br>
-`SELECT PlayerID, Name, Date FROM Players_Stats
+`SELECT PlayerID, Name, Team, year FROM Players_Stats;`
 
