@@ -1,5 +1,5 @@
 ### 情境
-一個叫MLB_Players的資料庫，資料表叫Players_Stats，其中有個欄位叫year以INT型態存放。把2022的資料拆分存放在ndf
+一個叫 MLB_Players 的資料庫，資料表叫 Players_Stats，其中有個欄位叫 year 以 INT 型態存放。把2022的資料拆分存放在 ndf
 
 ## 1. 建立新的檔案群組
 `ALTER DATABASE MLB_Players` <br>
@@ -34,5 +34,12 @@ Partition 3 : >= 2023<br>
 ### 觀念:
 TO (,,) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
-## 5. 建立 Partition Table 並將資料搬過去
+## 5. 建立 Partition Table 並將資料搬過去，Partition Table 的結構要與原始的表一致
+`CREATE TABLE Players_Stats_Partition (` <br>
+ `.` <br>
+ `.` <br>
+ `.` <br>
+ `year INT` <br>
+`)` <br>
+`ON Scheme_YearRange (year);`
 
