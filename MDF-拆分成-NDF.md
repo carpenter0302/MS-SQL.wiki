@@ -32,7 +32,7 @@ Partition 3 : >= 2023<br>
 `AS PARTITION Function_YearRange` <br>
 `TO ([PRIMARY],FG_2022,[PRIMARY]);` <br>
 ### 觀念:
-TO (,,) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
+TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
 ## 5. 建立 Partition Table (名稱:Players_Stats_Partition)，結構要與原始的表一致
 `CREATE TABLE Players_Stats_Partition (` <br>
