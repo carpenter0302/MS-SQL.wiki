@@ -21,6 +21,8 @@
 `CREATE PARTITION FUNCTION pf_YearRange (INT)`<br>
 `AS RANGE LEFT FOR VALUES (2021,2022);`<br>
 <br>
-因為 Partition Key 不允許使用運算函示 (例如:year())，因此用 INT 來作為 Partition Key。
+**觀念:**
+因為 Partition Key 不允許使用運算函示 (例如:year())，因此用 INT 來作為 Partition Key。<br>
+對(2021,2022)來說會建立3個Partition分區
 
 ## 4. 
