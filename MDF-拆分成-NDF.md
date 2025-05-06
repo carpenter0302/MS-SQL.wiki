@@ -1,7 +1,7 @@
 ### 情境
 一個叫 MLB_Players 的資料庫，資料表叫 Players_Stats，其中有個欄位叫 year 以 INT 型態存放。把2022的資料拆分存放在 ndf
 
-## 1. 建立新的檔案群組
+## 1. 建立新的檔案群組 (名稱:FG_2022)
 `ALTER DATABASE MLB_Players` <br>
 `ADD FILEGROUP FG_2022; `
 
@@ -34,7 +34,7 @@ Partition 3 : >= 2023<br>
 ### 觀念:
 TO (,,) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
-## 5. 建立 Partition Table (名稱:Players_Stats_Partition) 並將資料搬過去，Partition Table 的結構要與原始的表一致
+## 5. 建立 Partition Table (名稱:Players_Stats_Partition)，結構要與原始的表一致
 `CREATE TABLE Players_Stats_Partition (` <br>
  `.` <br>
  `.` <br>
@@ -42,4 +42,8 @@ TO (,,) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前�
  `year INT` <br>
 `)` <br>
 `ON Scheme_YearRange (year);`
+
+## 6. 將2022年的資料搬到 NDF
+`INSERT INTO Players_Stats_Partition (....,year)`<br>
+`SELECT PlayerID, Name, Date FROM Players_Stats
 
