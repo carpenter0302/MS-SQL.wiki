@@ -6,7 +6,7 @@
 `ADD FILEGROUP FG_2022; `
 
 
-## 2. 建立新的NDF檔案
+## 2. 建立新的 NDF
 `ALTER DATABASE MLB_Player` <br>
 `ADD FILE (` <br>
     `NAME = N'MLB_Player_2022',` <br>
