@@ -16,6 +16,7 @@
 `TO FILEGROUP FG_2022;`
 
 ## 3. 建立 Partition Function (名稱:Function_YearRange)
+`USE MLB_Players;` <br>
 `CREATE PARTITION FUNCTION Function_YearRange (INT)`<br>
 `AS RANGE LEFT FOR VALUES (2021,2022);`<br>
 ### 觀念:
