@@ -1,5 +1,5 @@
-SELECT
-    t.NAME AS TableName,
+SELECT <br>
+`    t.NAME AS TableName,`<br>
     p.rows AS RowCounts, 
     CAST(ROUND((SUM(a.total_pages) * 8.0) / 1024, 2) AS NUMERIC(36,2)) AS TotalSpaceMB, 
     CAST(ROUND((SUM(a.used_pages) * 8.0) / 1024, 2) AS NUMERIC(36,2)) AS UsedSpaceMB, 
