@@ -2,9 +2,7 @@
 一個叫 MLB_Players 的資料庫，資料表叫 Players_Stats，其中有個欄位叫 Year 以 INT 型態存放。把2022的資料拆分存放在 ndf
 
 ## 1. 建立新的檔案群組 (名稱:FG_2022)
-`ALTER DATABASE MLB_Players` <br>
-`ADD FILEGROUP FG_2022; `
-
+`ALTER DATABASE MLB_Players ADD FILEGROUP FG_2022; `
 
 ## 2. 建立新的 NDF
 `ALTER DATABASE MLB_Player` <br>
