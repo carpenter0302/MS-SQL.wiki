@@ -28,10 +28,7 @@ GROUP BY c.groupname<br>
 SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE'
 ### 檢視 SQL Server 是不是用 SSL 來連線
 SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
-### 檢視 MDF 與 LDF 所占的空間與實際使用的空間
-SELECT name, size * 8 / 1024 AS Size_MB, <br>
-       FILEPROPERTY(name, 'SpaceUsed') * 8 / 1024 AS Used_MB<br>
-FROM sys.master_files<br>
+
 
 
 
