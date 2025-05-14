@@ -23,9 +23,10 @@ SELECT name FROM sys.database_files WHERE type = 1
 ### 3. 壓縮 LDF 檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
 
-
 ## 檢視 MDF 與 LDF 所占的空間與實際使用的空間
-
+SELECT name, size * 8 / 1024 AS Size_MB, <br>
+       FILEPROPERTY(name, 'SpaceUsed') * 8 / 1024 AS Used_MB<br>
+FROM sys.master_files<br>
 
 ## 顯示每張 Table 的 log 數量
 WITH LogUsage AS ( <br>
