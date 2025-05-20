@@ -24,3 +24,10 @@ ORDER BY <br>
     ips.avg_fragmentation_in_percent DESC; <br>
 
 ### 3. 壓縮 MDF
+DBCC SHRINKFILE (#mdf_Logic_Name#, #MDF 實際使用的空間#);
+
+### 4. 重建索引
+USE Target_DB; <br>
+GO <br>
+<br>
+EXEC sp_MSforeachtable 'ALTER INDEX ALL ON ? REBUILD';
