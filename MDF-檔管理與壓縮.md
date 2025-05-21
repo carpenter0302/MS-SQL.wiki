@@ -7,6 +7,9 @@ SELECT name, size * 8 / 1024 AS Size_MB, <br>
 FROM sys.master_files<br>
 
 ### 2. 檢視資料頁面碎裂程度
+USE Target_DB; <br>
+GO <br>
+<br>
 SELECT  <br>
     object_name(ips.object_id) AS [Table Name], <br>
     i.name AS [Index Name], <br>
