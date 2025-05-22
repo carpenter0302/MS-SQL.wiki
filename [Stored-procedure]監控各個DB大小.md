@@ -1,9 +1,9 @@
-ALTER PROCEDURE [dbo].[MonitorDBFileSize]
-AS
-BEGIN
-SET NOCOUNT ON; 
+ALTER PROCEDURE [dbo].[MonitorDBFileSize] <br>
+AS <br>
+BEGIN <br>
+SET NOCOUNT ON;  <br>
 
---sys.database_files.UsedMB只顯示當前所在DB，建立暫存表目的是要放所有DB
+_sys.database_files.UsedMB只顯示當前所在DB，建立暫存表目的是要放所有DB_
 CREATE TABLE #database_files_temp(
 		DatabaseName VARCHAR(50),
 		UsedMB NUMERIC(18,0)
