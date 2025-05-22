@@ -3,13 +3,13 @@ AS <br>
 BEGIN <br>
 SET NOCOUNT ON;  <br>
 
-**sys.database_files.UsedMB只顯示當前所在DB，建立暫存表目的是要放所有DB**
-CREATE TABLE #database_files_temp(
-		DatabaseName VARCHAR(50),
-		UsedMB NUMERIC(18,0)
-);
+**sys.database_files.UsedMB只顯示當前所在DB，建立暫存表目的是要放所有DB** <br>
+CREATE TABLE #database_files_temp( <br>
+		DatabaseName VARCHAR(50), <br>
+		UsedMB NUMERIC(18,0) <br>
+); <br>
 
---訪問所有的DB，並填入暫存表
+**--訪問所有的DB，並填入暫存表** <br>
 EXEC  sp_msforeachdb  ' 
 		USE ? 
 		INSERT INTO #database_files_temp
