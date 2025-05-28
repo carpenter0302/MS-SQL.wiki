@@ -6,8 +6,7 @@
 
 ### 透過 [sql_text] 查看 (xml要轉換)
 
-SELECT TOP(100) [start_time] <br>
-,CAST([sql_text] AS NVARCHAR(MAX)) AS sql_text,[login_name],[wait_info],[tran_log_writes],[CPU],[reads] <br>
+SELECT TOP(100) [start_time],CAST([sql_text] AS NVARCHAR(MAX)) AS sql_text,[login_name],[wait_info],[tran_log_writes],[CPU],[reads] <br>
 ,[writes],[status],[tran_start_time],[host_name],[database_name],[program_name],[login_time] <br>
 FROM [DBA].[dbo].[WhoIsActive] <br>
 WHERE [database_name] = 'HRHCP' AND CAST(sql_text AS NVARCHAR(MAX)) LIKE '%DELETE%' <br>
