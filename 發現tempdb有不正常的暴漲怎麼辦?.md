@@ -1,4 +1,4 @@
-### 1. 使用whoisactive砍掉有問題的session
+### 1. 使用活動監視器砍掉有問題的session
 
 ### 2. 壓縮tempdb
 物件總管>tempdb>`右鍵` 工作>壓縮>檔案
