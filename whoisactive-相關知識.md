@@ -6,7 +6,7 @@
 
 ### 透過 [sql_text] 查看 (xml要轉換)
 
-SELECT TOP(100) [start_time]
+SELECT TOP(100) [start_time] </br>
       ,CAST([sql_text] AS NVARCHAR(MAX)) AS sql_text
       ,[login_name]
       ,[wait_info]
