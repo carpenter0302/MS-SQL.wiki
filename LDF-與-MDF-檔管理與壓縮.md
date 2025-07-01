@@ -1,4 +1,4 @@
-## LDF 的介紹
+## LDF 的特性
 * 所有的資料庫交易紀錄，一定都先寫入 LDF 再傳送至 MDF
 * LDF 的運作會因為不同的復原模式而不一樣
 1. 簡單復原模式 : 每一筆交易紀錄都會從頭寫至 LDF 直到 commit 至 MDF ，並且會覆蓋掉前一筆交易紀錄，LDF會一直重複被使用
@@ -23,7 +23,7 @@ SELECT name FROM sys.database_files WHERE type = 1
 ### 3. 壓縮 LDF 檔
 DBCC SHRINKFILE (#ldf_Logic_Name#, #Size_MB# ,TRUNCATEONLY)
 
-## MDF 的壓縮介紹
+## MDF 的特性
 * MDF 直接壓縮會導致頁面碎裂 (logical fragmentation)，影響查詢效能。所以壓縮後要進行索引重建 (rebuild) 解決碎裂問題。
 
 ## MDF 的壓縮步驟
