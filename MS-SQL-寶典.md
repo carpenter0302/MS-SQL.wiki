@@ -1,9 +1,7 @@
 ### 釐清觀念
 * 搬移DB使用MDF檔
 * 還原DB使用BAK檔
-### 可查看TABLE創建時間
-SELECT * FROM  SYS.TABLE <br>
-ORDER BY modify_date DESC
+
 ### MDF空間 vs D槽空間
 * 今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間<br>
 SELECT db_name() database_name,c.groupname filegroup_name, <br>
@@ -22,12 +20,35 @@ JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid<br>
 GROUP BY c.groupname<br>
 * Max Allocate space(MB)欄位如果是`NULL`表示該MDF檔大小沒有設上限，因此看D槽空間<br>
 * Max Allocate space(MB)欄位如果`有值`表示該MDF檔大小有設上限，因此看該值<br>
-### 新建的 DB 一定要先做完整備份才能做交易備份
-* 錯訊 : BACKUP LOG cannot be performed because there is no current database backup
+
 ### 查看執行中的SQL進度
 SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE'
+
 ### 檢視 SQL Server 是不是用 SSL 來連線
 SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
+
+### 顯示 DB 底下每張 Table 的 log 數量，代表使用率
+WITH LogUsage AS (
+SELECT
+[Transaction ID] AS TransactionID,
+[AllocUnitId] AS AllocUnitID,
+COUNT(*) AS LogRecords
+FROM sys.fn_dblog(NULL, NULL)
+WHERE [AllocUnitId] IS NOT NULL
+GROUP BY [Transaction ID], [AllocUnitId]
+)
+SELECT
+o.name AS TableName,
+ISNULL(SUM(lu.LogRecords), 0) AS LogRecordCount
+FROM LogUsage lu
+JOIN sys.allocation_units au ON lu.AllocUnitID = au.allocation_unit_id
+JOIN sys.partitions p ON au.container_id = p.hobt_id
+JOIN sys.objects o ON p.object_id = o.object_id
+WHERE o.type = 'U'
+GROUP BY o.name
+ORDER BY LogRecordCount DESC;
+
+
 
 
 
