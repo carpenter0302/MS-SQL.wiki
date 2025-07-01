@@ -14,7 +14,7 @@ FROM dbo.sysfiles a (NOLOCK)<br>
 JOIN sysfilegroups b (NOLOCK) ON a.groupid = b.groupid<br>
 ) c<br>
 GROUP BY c.groupname<br>
-* Max Allocate space(MB)欄位如果是_NULL_表示該MDF檔大小沒有設上限，因此看D槽空間<br>
+* Max Allocate space(MB)欄位如果是 _NULL_ 表示該MDF檔大小沒有設上限，因此看D槽空間<br>
 * Max Allocate space(MB)欄位如果`有值`表示該MDF檔大小有設上限，因此看該值<br>
 
 ### 查看執行中的SQL進度
