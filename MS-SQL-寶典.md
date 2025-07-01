@@ -1,7 +1,3 @@
-### 釐清觀念
-* 搬移DB使用MDF檔
-* 還原DB使用BAK檔
-
 ### MDF空間 vs D槽空間
 * 今天要加東西(例如:index)要查詢空間是否充足，不能單看D槽空間<br>
 SELECT db_name() database_name,c.groupname filegroup_name, <br>
