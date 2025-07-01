@@ -28,6 +28,18 @@ SELECT name, size * 8 / 1024 AS Size_MB, <br>
        FILEPROPERTY(name, 'SpaceUsed') * 8 / 1024 AS Used_MB<br>
 FROM sys.master_files<br>
 
+## MDF 的壓縮介紹
+* MDF 直接壓縮會導致頁面碎裂 (logical fragmentation)，影響查詢效能。所以壓縮後要進行索引重建 (rebuild) 解決碎裂問題。
+## MDF 的壓縮/重建索引步驟
+### 1. 檢視 MDF 與 LDF 所占的空間與實際使用的空間
+SELECT name, size * 8 / 1024 AS Size_MB, <br>
+       FILEPROPERTY(name, 'SpaceUsed') * 8 / 1024 AS Used_MB<br>
+FROM sys.master_files<br>
+
+
+
+
+
 ## 顯示每張 Table 的 log 數量
 WITH LogUsage AS ( <br>
     SELECT  <br>
