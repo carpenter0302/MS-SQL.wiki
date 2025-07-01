@@ -22,10 +22,10 @@ GROUP BY c.groupname<br>
 * Max Allocate space(MB)欄位如果`有值`表示該MDF檔大小有設上限，因此看該值<br>
 
 ### 查看執行中的SQL進度
-SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE'
+`SELECT command, percent_complete, start_time FROM sys.dm_exec_requests WHERE command = 'RESTORE DATABASE';`
 
 ### 檢視 SQL Server 是不是用 SSL 來連線
-SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID
+`SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID;`
 
 ### 顯示 DB 底下每張 Table 的 log 數量，代表使用率
 WITH LogUsage AS ( <br>
