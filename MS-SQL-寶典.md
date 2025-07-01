@@ -28,8 +28,8 @@ GROUP BY c.groupname<br>
 `SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID;`
 
 ### 顯示 DB 底下每張 Table 的 log 數量，代表使用率
-WITH LogUsage AS ( <br>
-    SELECT  <br>
+`WITH LogUsage AS ( `<br>
+`    SELECT`  <br>
         [Transaction ID] AS TransactionID, <br>
         [AllocUnitId] AS AllocUnitID, <br>
         COUNT(*) AS LogRecords <br>
