@@ -6,10 +6,8 @@
 ## 2.清空 EDADB
 `TRUNCATE TABLE AVI.DFIMG_GRP;`
 
-## 3.把 EDADB 切分 Partition
 
-
-## 4. 建立 Filegroups(名稱:FG_2022)
+## 3. 建立 Filegroups(名稱:FG_2022)
 `ALTER DATABASE MLB_Players ADD FILEGROUP FG_2022; `
 
 ## 2. 建立新的 NDF
