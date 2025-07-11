@@ -1,31 +1,33 @@
 ### 情境
 一個叫 EDADB 的資料庫，資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2。今天要把裡面的資料作歸檔後，清空 EDADB 且依月分切 Partition。
 
-## 1 停機後，完整備份 EDADB，並還原至 EDADB2024 資料庫
+## 1 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
 
 ## 2.清空 EDADB
 `TRUNCATE TABLE AVI.DFIMG_GRP;`
 
+## 3. 建立 Filegroups (名稱:FG_2025)
+`ALTER DATABASE EDADB2025 ADD FILEGROUP FG_2025;`
 
-## 3. 建立 Filegroups(名稱:FG_2022)
-`ALTER DATABASE MLB_Players ADD FILEGROUP FG_2022; `
-
-## 2. 建立新的 NDF
-`ALTER DATABASE MLB_Player` <br>
+## 4. 建立新的 NDF 對應剛建立的 Filegroup
+`ALTER DATABASE EDADB2025` <br>
 `ADD FILE (` <br>
-    `NAME = N'MLB_Player_2022',` <br>
-    `FILENAME = N'D:\MSSQL\MLB_Player_NDF_2022.ndf',` <br>
-    `SIZE = 100MB,` <br>
+    `NAME = N'EDADB2025_DATA',` <br>
+    `FILENAME = N'D:\MSSQL\EDADB2025_DATA.ndf',` <br>
+    `SIZE = 100GB,` <br>
     `MAXSIZE = UNLIMITED,` <br>
-    `FILEGROWTH = 10MB` <br>
+    `FILEGROWTH = 1GB` <br>
 `)` <br>
-`TO FILEGROUP FG_2022;`
+`TO FILEGROUP FG_2025;`
 
-## 3. 建立 Partition Function (名稱:Function_YearRange)
-`USE MLB_Players;` <br>
+## 3. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
+`USE EDADB;` <br>
 `GO`<br>
-`CREATE PARTITION FUNCTION Function_YearRange (INT)`<br>
-`AS RANGE LEFT FOR VALUES (2021,2022);`<br>
+`CREATE PARTITION FUNCTION Partition_Function_CLAIM_TIME (datetime2)`<br>
+`AS RANGE LEFT FOR VALUES (` <br>
+` '2025-01-31' 23:59:59.9999999' ` <br>
+` '2025-02-28' 23:59:59.9999999' ` <br>
+
 ### 觀念:
 因為 Partition Key 不允許使用運算函示 (例如:year())，因此用 INT 來作為 Partition Key。<br>
 對(2021,2022)來說會建立3個 Partition:<br>
