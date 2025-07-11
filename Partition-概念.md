@@ -1,5 +1,13 @@
 ### 情境
-一個叫 MLB_Players 的資料庫，資料表叫 Players_Stats，其中有個欄位叫 Year 以 INT 型態存放。把2022的資料拆分存放在 ndf
+一個叫 EDADB 的資料庫，資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2。今天要把裡面的資料作歸檔後，清空 EDADB 且依月分切 Partition。
+
+## 1 停機後，完整備份 EDADB，並還原至 EDADB2024 資料庫
+
+## 2.清空 EDADB
+`TRUNCATE TABLE AVI.DFIMG_GRP;`
+
+## 3.把 EDADB 切分 Partition
+
 
 ## 1. 建立新的檔案群組 (名稱:FG_2022)
 `ALTER DATABASE MLB_Players ADD FILEGROUP FG_2022; `
