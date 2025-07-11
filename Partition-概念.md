@@ -7,8 +7,8 @@
 
 ### 1. 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
 
-### 2. 清空 EDADB
-`TRUNCATE TABLE AVI.DFIMG_GRP;`
+### 2. 刪除資料表
+`DROP TABLE AVI.DFIMG_GRP;`
 
 ### 3. 建立 Filegroups (名稱:FG_2026)
 `ALTER DATABASE EDADB ADD FILEGROUP FG_2026;`
