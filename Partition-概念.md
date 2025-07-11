@@ -1,12 +1,12 @@
-### 情境
+## 情境
 一個叫 EDADB 的資料庫，資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2。今天要把裡面的資料作歸檔後，清空 EDADB 且依月分切 Partition。
 
-## 1 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
+### 1 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
 
-## 2.清空 EDADB
+### 2.清空 EDADB
 `TRUNCATE TABLE AVI.DFIMG_GRP;`
 
-## 3. 建立 Filegroups (名稱:FG_2025)
+### 3. 建立 Filegroups (名稱:FG_2025)
 `ALTER DATABASE EDADB2025 ADD FILEGROUP FG_2025;`
 
 ## 4. 建立新的 NDF 對應剛建立的 Filegroup
