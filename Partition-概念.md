@@ -9,7 +9,7 @@
 ## 3.把 EDADB 切分 Partition
 
 
-## 1. 建立新的檔案群組 (名稱:FG_2022)
+## 4. 建立 Filegroups(名稱:FG_2022)
 `ALTER DATABASE MLB_Players ADD FILEGROUP FG_2022; `
 
 ## 2. 建立新的 NDF
