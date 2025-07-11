@@ -4,9 +4,9 @@
 * 資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2 <br>
 * 僅使用一個 Filegroups + 一個 .ndf 來儲存2026整年度資料 <br>
 
-### 1 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
+### 1. 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
 
-### 2.清空 EDADB
+### 2. 清空 EDADB
 `TRUNCATE TABLE AVI.DFIMG_GRP;`
 
 ### 3. 建立 Filegroups (名稱:FG_2026)
@@ -23,7 +23,7 @@
 `)` <br>
 `TO FILEGROUP FG_2026;`
 
-### 3. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
+### 5. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
 `USE EDADB;` <br>
 `GO`<br>
 `CREATE PARTITION FUNCTION PF_CLAIM_TIME_2026 (datetime2)`<br>
@@ -48,7 +48,7 @@ Partition 1 : <= 2021<br>
 Partition 2 : == 2022<br>
 Partition 3 : >= 2023<br>
 
-### 4. 建立 Partition Scheme，對所有分區對應同一 filegroup (名稱:Partition_Scheme_CLAIM_TIME)
+### 6. 建立 Partition Scheme，對所有分區對應同一 filegroup (名稱:Partition_Scheme_CLAIM_TIME)
 `CREATE PARTITION SCHEME PS_CLAIM_TIME_2026` <br>
 `AS PARTITION PF_CLAIM_TIME_2026` <br>
 `ALL TO ([FG_2026]);` <br>
@@ -56,7 +56,7 @@ Partition 3 : >= 2023<br>
 觀念: <br>
 TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
-### 5. 建立 Partition Table，結構要與原始的表一致
+### 7. 建立 Partition Table，結構要與原始的表一致
 `CREATE TABLE AVI.DFIMG_GRO (` <br>
 `GROUP_NAME VARCHAR(64) NOT NULL,` <br>
 `TARGET_PATH VARCHAR(1024) NOT NULL,` <br>
