@@ -26,7 +26,7 @@
 ### 3. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
 `USE EDADB;` <br>
 `GO`<br>
-`CREATE PARTITION FUNCTION Partition_Function_CLAIM_TIME (datetime2)`<br>
+`CREATE PARTITION FUNCTION PF_CLAIM_TIME_2026 (datetime2)`<br>
 `AS RANGE LEFT FOR VALUES (` <br>
 ` '2026-01-31' 23:59:59.9999999', ` <br>
 ` '2026-02-29' 23:59:59.9999999', ` <br>
@@ -49,8 +49,8 @@ Partition 2 : == 2022<br>
 Partition 3 : >= 2023<br>
 
 ### 4. 建立 Partition Scheme，對所有分區對應同一 filegroup (名稱:Partition_Scheme_CLAIM_TIME)
-`CREATE PARTITION SCHEME Partition_Scheme_CLAIM_TIME` <br>
-`AS PARTITION Partition_Function_CLAIM_TIME` <br>
+`CREATE PARTITION SCHEME PS_CLAIM_TIME_2026` <br>
+`AS PARTITION PF_CLAIM_TIME_2026` <br>
 `ALL TO ([FG_2026]);` <br>
 
 觀念: <br>
@@ -62,4 +62,12 @@ TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是�
 `TARGET_PATH VARCHAR(1024) NOT NULL,` <br>
 `CLAIM_TIME datetime2(6) NULL` <br>
 `)` <br>
-`ON Partition_Scheme_CLAIM_TIME (CLAIM_TIME);`
+`ON PS_CLAIM_TIME_2026 (CLAIM_TIME);`
+
+## 之後維護，也就是2026年底完成2026的歸檔，要讓EDADB收2027的資料
+
+清除 EDADB 舊的 Partition
+`DROP TABLE AVI.DFIMG_GRP;` <br>
+`DROP PARTITION SCHEME PS_CLAIM_TIME_2026;` <br>
+`DROP PARTITION FUNCTION PF_CLAIM_TIME_2026;` <br>
+
