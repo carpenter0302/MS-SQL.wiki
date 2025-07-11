@@ -2,7 +2,7 @@
 
 * 2025年底做歷史歸檔，把 EDADB 資料庫裡的 2025 資料歸檔至 EDADB2025，再清空 EDADB 且依月份切 Partition，2026 的資料只會寫進 EDADB <br>
 * 資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2 <br>
-* 僅使用一個 Filegroups + 一個 .ndf 來儲存整年度資料 <br>
+* 僅使用一個 Filegroups + 一個 .ndf 來儲存2026整年度資料 <br>
 
 ### 1 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
 
