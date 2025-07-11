@@ -1,5 +1,6 @@
 ## 情境
-> 2025年底做歷史歸檔，把 EDADB 資料庫裡的 2025 資料歸檔至 EDADB2025，再清空 EDADB 且依月分切 Partition <br>
+
+*  2025年底做歷史歸檔，把 EDADB 資料庫裡的 2025 資料歸檔至 EDADB2025，再清空 EDADB 且依月分切 Partition <br>
 * 資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2 <br>
 * 僅使用一個 Filegroups + 一個 .ndf 來儲存整年度資料 <br>
 
