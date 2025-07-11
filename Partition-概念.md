@@ -25,8 +25,19 @@
 `GO`<br>
 `CREATE PARTITION FUNCTION Partition_Function_CLAIM_TIME (datetime2)`<br>
 `AS RANGE LEFT FOR VALUES (` <br>
-` '2025-01-31' 23:59:59.9999999' ` <br>
-` '2025-02-28' 23:59:59.9999999' ` <br>
+` '2025-01-31' 23:59:59.9999999', ` <br>
+` '2025-02-28' 23:59:59.9999999', ` <br>
+` '2025-03-31' 23:59:59.9999999', ` <br>
+` '2025-04-30' 23:59:59.9999999', ` <br>
+` '2025-05-31' 23:59:59.9999999', ` <br>
+` '2025-06-30' 23:59:59.9999999', ` <br>
+` '2025-07-31' 23:59:59.9999999', ` <br>
+` '2025-08-31' 23:59:59.9999999', ` <br>
+` '2025-09-30' 23:59:59.9999999', ` <br>
+` '2025-10-31' 23:59:59.9999999', ` <br>
+` '2025-11-30' 23:59:59.9999999', ` <br>
+` '2025-12-31' 23:59:59.9999999', ` <br>
+` );  `
 
 ### 觀念:
 因為 Partition Key 不允許使用運算函示 (例如:year())，因此用 INT 來作為 Partition Key。<br>
@@ -35,23 +46,18 @@ Partition 1 : <= 2021<br>
 Partition 2 : == 2022<br>
 Partition 3 : >= 2023<br>
 
-## 4. 建立 Partition Scheme (名稱:Scheme_YearRange)
-`CREATE PARTITION SCHEME Scheme_YearRange` <br>
-`AS PARTITION Function_YearRange` <br>
-`TO ([PRIMARY],FG_2022,[PRIMARY]);` <br>
+## 4. 建立 Partition Scheme，對所有分區對應同一 filegroup (名稱:Partition_Scheme_CLAIM_TIME)
+`CREATE PARTITION SCHEME Partition_Scheme_CLAIM_TIME` <br>
+`AS PARTITION Partition_Function_CLAIM_TIME` <br>
+`ALL TO ([FG_2025]);` <br>
+
 ### 觀念:
 TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
-## 5. 建立 Partition Table (名稱:Players_Stats_Partition)，結構要與原始的表一致
-`CREATE TABLE Players_Stats_Partition (` <br>
- `PlayerID INT PRIMARY KEY,` <br>
- `Name NVARCHAR (50),` <br>
- `Team  NVARCHAR (30),` <br>
- `Year INT` <br>
+## 5. 建立 Partition Table，結構要與原始的表一致 (名稱:Players_Stats_Partition)
+`CREATE TABLE AVI.DFIMG_GRO (` <br>
+`GROUP_NAME VARCHAR(64) NOT NULL,` <br>
+`TARGET_PATH VARCHAR(1024) NOT NULL,` <br>
+`CLAIM_TIME datetime2(6) NULL` <br>
 `)` <br>
-`ON Scheme_YearRange (year);`
-
-## 6. 將2022年的資料搬到 NDF
-`INSERT INTO Players_Stats_Partition (PlayerID, Name, Team, Year)`<br>
-`SELECT PlayerID, Name, Team, Year FROM Players_Stats;`
-
+`ON Partition_Scheme_CLAIM_TIME (CLAIM_TIME);`
