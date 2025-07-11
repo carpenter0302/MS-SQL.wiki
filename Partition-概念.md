@@ -66,8 +66,8 @@ TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是�
 
 ## 之後維護，也就是2026年底完成2026的歸檔，要讓EDADB收2027的資料
 
-清除 EDADB 舊的 Partition
+清除 EDADB 舊的 Partition <br>
 `DROP TABLE AVI.DFIMG_GRP;` <br>
 `DROP PARTITION SCHEME PS_CLAIM_TIME_2026;` <br>
 `DROP PARTITION FUNCTION PF_CLAIM_TIME_2026;` <br>
-
+再由步驟3~步驟7，把 2026 改成 2027 即可
