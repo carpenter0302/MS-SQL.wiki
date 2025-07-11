@@ -50,7 +50,7 @@ Partition 3 : >= 2023<br>
 `AS PARTITION Partition_Function_CLAIM_TIME` <br>
 `ALL TO ([FG_2025]);` <br>
 
-### 觀念:
+觀念: <br>
 TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
 ### 5. 建立 Partition Table，結構要與原始的表一致 (名稱:Players_Stats_Partition)
