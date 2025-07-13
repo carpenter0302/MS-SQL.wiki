@@ -20,4 +20,4 @@ SSMS → Always On 可用性群組 → 可用性副本 → 右鍵移除
 
 
 # Windows Failover Cluster 層級
-該節點要 Window OS 升級
+* 該節點要 Window OS 升級
