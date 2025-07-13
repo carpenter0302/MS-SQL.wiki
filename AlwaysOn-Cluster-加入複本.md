@@ -10,6 +10,7 @@ $path = "\\10.xx.xx.xx\dbs_sqldbbak\TYCEAPDB03\FDCDB" <br>
     echo "RESTORE LOG [FDCDB] FROM  DISK = N'$path\$item' WITH  FILE = 1,  NORECOVERY,  NOUNLOAD,  STATS = 10" <br>
  }  
 ### 3. 移除舊複本
+SSMS → Always On 可用性群組 → 可用性副本 → 右鍵移除
 ### 4. add replica to BAG (UI)
 
 ## Hint
