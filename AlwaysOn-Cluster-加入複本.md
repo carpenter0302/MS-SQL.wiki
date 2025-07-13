@@ -1,5 +1,5 @@
 # SQL Server 層級
-適用於該節點要重新部署，該副本磁碟爆掉或出問題
+* 適用於該節點要重新部署，該副本磁碟爆掉或出問題
 
 ### 1. 完整還原
 RESTORE DATABASE [FDCDB] FROM  DISK = N'\\10.xx.xx.xx\dbs_sqldbbak\TYCEAPDB03\FDCDB\FDCDB_backup.bak' WITH  FILE = 1,  NORECOVERY,  NOUNLOAD,  REPLACE,  STATS = 5
