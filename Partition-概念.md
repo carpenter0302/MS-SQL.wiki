@@ -27,7 +27,7 @@
 ### 5. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
 `USE EDADB;` <br>
 `GO`<br>
-`CREATE PARTITION FUNCTION PF_CLAIM_TIME_2026 (datetime2)`<br>
+`CREATE PARTITION FUNCTION PF_CLAIM_TIME_2026 (datetime2(6))`<br>
 `AS RANGE LEFT FOR VALUES (` <br>
 ` '2026-01-31' 23:59:59.999999', ` <br>
 ` '2026-02-29' 23:59:59.999999', ` <br>
