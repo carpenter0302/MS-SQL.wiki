@@ -58,7 +58,7 @@ Partition 3 : >= 2023<br>
 TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
 
 ### 7. 建立 Partition Table，結構要與原始的表一致
-`CREATE TABLE AVI.DFIMG_GRO (` <br>
+`CREATE TABLE AVI.DFIMG_GRP (` <br>
 `GROUP_NAME VARCHAR(64) NOT NULL,` <br>
 `TARGET_PATH VARCHAR(1024) NOT NULL,` <br>
 `CLAIM_TIME datetime2(6) NULL` <br>
