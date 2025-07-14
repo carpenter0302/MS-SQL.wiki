@@ -1,5 +1,6 @@
 # SQL Server 層級
-* 適用於該節點要重新部署，該副本磁碟爆掉或出問題
+* 適用於該節點要重新部署，該副本磁碟爆掉或出問題 <br>
+* 重新接回需做完整+交易還原
 
 ### 1. 完整還原
 RESTORE DATABASE [FDCDB] FROM  DISK = N'\\10.xx.xx.xx\dbs_sqldbbak\TYCEAPDB03\FDCDB\FDCDB_backup.bak' WITH  FILE = 1,  NORECOVERY,  NOUNLOAD,  REPLACE,  STATS = 5
@@ -20,4 +21,16 @@ SSMS → Always On 可用性群組 → 可用性副本 → 右鍵移除
 
 
 # Windows Failover Cluster 層級
-* 該節點要 Window OS 升級
+* 適用於要 Window OS 升級
+* 重新接回不需做還原
+
+### 1. [Standby] SQL Server 服務暫停
+到 mmc. 點選暫停服務
+
+### 2. [Primary] 把 [Standby] 先清空角色再撤出
+
+`Suspend-ClusterNode -Name tycdbsdbt05` <br>
+`Remove-ClusterNode -Name tycdbsdbt05` <br>
+
+### 3. [Primary] 重新接回 [Standby]
+`Add-ClusterNode -Name tycdbsdbt05 -Cluster tycdbsclu06`
