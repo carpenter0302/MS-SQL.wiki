@@ -44,8 +44,8 @@ GROUP BY c.groupname<br>
 `GROUP BY o.name` <br>
 `ORDER BY LogRecordCount DESC;` <br>
 
-
-
+### 資料庫的效能監視器
+Page Life Expectancy :
 
 
 
