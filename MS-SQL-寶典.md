@@ -45,7 +45,8 @@ GROUP BY c.groupname<br>
 `ORDER BY LogRecordCount DESC;` <br>
 
 ### 資料庫的效能監視器
-Page Life Expectancy :
+* Page Life Expectancy : 資料平均停留在記憶體的時間(秒)，越小代表資料庫必須常將資料趕出記憶體，實務上 >300 <br>
+* Buffer Cache Hit Ratio : 代表有多少比例的資料，資料庫可直接在記憶體上取得，實務上 > 95%
 
 
 
