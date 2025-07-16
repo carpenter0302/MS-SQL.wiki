@@ -46,6 +46,7 @@
 `)` <br>
 `TO FILEGROUP FG_202602;` <br>
 
+....
 
 ### 5. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
 `USE EDADB;` <br>
