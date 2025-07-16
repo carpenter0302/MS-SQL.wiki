@@ -54,9 +54,6 @@ Partition 3 : >= 2026-03-01 00:00:00.000000
 `AS PARTITION PF_CLAIM_TIME_2026` <br>
 `ALL TO ([FG_2026]);` <br>
 
-觀念: <br>
-TO ( , , ) 指的是每個 Partition 所對應的 Filegroup，而 Partition 是前面 Function 所建立出來
-
 ### 7. 建立 Partition Table，結構要與原始的表一致
 `CREATE TABLE AVI.DFIMG_GRP (` <br>
 `GROUP_NAME VARCHAR(64) NOT NULL,` <br>
