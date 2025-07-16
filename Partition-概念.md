@@ -3,7 +3,7 @@
 * 2025年底做歷史歸檔，把 EDADB 資料庫裡的 2025 資料歸檔至 EDADB2025，再清空 EDADB 且依月份切 Partition，2026 的資料只會寫進 EDADB <br>
 * 歸檔資料庫不區分 Partition，並做一次性的 rebuild index + update statistics <br>
 * 資料表: AVI.DFIMG_GRP，其中有個欄位: CLAIM_TIME 型態 datetime2 <br>
-* 僅使用一個 Filegroups + 一個 .ndf 來儲存2026整年度資料 <br>
+* 使用 12 個 Filegroups + 12 個 .ndf 來儲存2026整年度資料 <br>
 
 ### 1. 停機後，完整備份 EDADB，並還原至 EDADB2025 資料庫
 
@@ -11,18 +11,41 @@
 `DROP TABLE AVI.DFIMG_GRP;`
 
 ### 3. 建立 Filegroups (名稱:FG_2026)
-`ALTER DATABASE EDADB ADD FILEGROUP FG_2026;`
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202601;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202602;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202603;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202604;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202605;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202606;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202607;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202608;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202609;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202610;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202611;` <br>
+`ALTER DATABASE PartitionTest ADD FILEGROUP FG_202612;` <br>
 
-### 4. 建立新的 NDF 對應剛建立的 Filegroup
-`ALTER DATABASE EDADB` <br>
+### 4. 建立 12 個 NDF 對應剛建立的 Filegroup
+`ALTER DATABASE PartitionTest` <br>
 `ADD FILE (` <br>
-    `NAME = N'EDADB2026_DATA',` <br>
-    `FILENAME = N'D:\MSSQL\EDADB2026_DATA.ndf',` <br>
-    `SIZE = 100GB,` <br>
-    `MAXSIZE = UNLIMITED,` <br>
-    `FILEGROWTH = 1GB` <br>
+`NAME = N'PartitionTest202601_DATA',` <br>
+`FILENAME = N'D:\PartitionTest202601_DATA.ndf',` <br>
+`SIZE = 1GB,` <br>
+`MAXSIZE = UNLIMITED,` <br>
+`FILEGROWTH = 1GB` <br>
 `)` <br>
-`TO FILEGROUP FG_2026;`
+`TO FILEGROUP FG_202601;` <br>
+
+
+`ALTER DATABASE PartitionTest` <br>
+`ADD FILE (` <br>
+`NAME = N'PartitionTest202602_DATA',` <br>
+`FILENAME = N'D:\PartitionTest202602_DATA.ndf',` <br>
+`SIZE = 1GB,` <br>
+`MAXSIZE = UNLIMITED,` <br>
+`FILEGROWTH = 1GB` <br>
+`)` <br>
+`TO FILEGROUP FG_202602;` <br>
+
 
 ### 5. 建立 Partition Function，依據月份切割 (名稱:Partition_Function_CLAIM_TIME)
 `USE EDADB;` <br>
@@ -52,15 +75,15 @@ Partition 3 : >= 2026-03-01 00:00:00.000000
 ### 6. 建立 Partition Scheme，對所有分區對應同一 filegroup (名稱:Partition_Scheme_CLAIM_TIME)
 `CREATE PARTITION SCHEME PS_CLAIM_TIME_2026` <br>
 `AS PARTITION PF_CLAIM_TIME_2026` <br>
-`ALL TO ([FG_2026]);` <br>
+`TO (FG_202601,FG_202602,FG_202603,FG_202604,FG_202605,FG_202606,FG_202607,FG_202608,FG_202609,FG_202610,FG_202611,FG_202612);` <br>
 
 ### 7. 建立 Partition Table，結構要與原始的表一致
-`CREATE TABLE AVI.DFIMG_GRP (` <br>
+`CREATE TABLE PT_DFIMG_GRP (` <br>
 `GROUP_NAME VARCHAR(64) NOT NULL,` <br>
 `TARGET_PATH VARCHAR(1024) NOT NULL,` <br>
 `CLAIM_TIME datetime2(6) NULL` <br>
 `)` <br>
-`ON PS_CLAIM_TIME_2026 (CLAIM_TIME);`
+`ON PS_CLAIM_TIME_2026 (CLAIM_TIME);
 
 ## 之後維護，也就是2026年底完成2026的歸檔，要讓EDADB收2027的資料
 
