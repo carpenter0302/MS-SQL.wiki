@@ -34,3 +34,11 @@ SSMS → Always On 可用性群組 → 可用性副本 → 右鍵移除
 
 ### 3. [Primary] 重新接回 [Standby]
 `Add-ClusterNode -Name tycdbsdbt05 -Cluster tycdbsclu06`
+
+
+# 升級 Windows Failover Cluster 層級
+### 1. 確認 Cluster Level
+PS C:\WINDOWS\system32> `Get-Cluster | Select ClusterFunctionLevel`
+
+### 2. 升級 Cluster Level
+PS C:\WINDOWS\system32> `Update-ClusterFunctionLevel`
