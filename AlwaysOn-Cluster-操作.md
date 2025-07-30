@@ -41,4 +41,4 @@ SSMS → Always On 可用性群組 → 可用性副本 → 右鍵移除
 PS C:\WINDOWS\system32> `Get-Cluster | Select ClusterFunctionLevel`
 
 ### 2. 升級 Cluster Level
-PS C:\WINDOWS\system32> `Update-ClusterFunctionLevel`
+PS C:\WINDOWS\system32> `Update-ClusterFunctionalLevel`
