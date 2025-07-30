@@ -1,5 +1,4 @@
-# 加入複本
-## SQL Server 層級
+# SQL Server 層級 (加入複本)
 * 適用於該節點要重新部署，該副本磁碟爆掉或出問題 <br>
 * 重新接回需做完整+交易還原
 
@@ -21,7 +20,7 @@ SSMS → Always On 可用性群組 → 可用性副本 → 右鍵移除
 * https://dotblogs.com.tw/jamesfu/2020/11/02/troubleshoot-always-on
 
 
-# Windows Failover Cluster 層級
+# Windows Failover Cluster 層級 (加入複本)
 * 適用於要 Window OS 升級
 * 重新接回不需做還原
 
