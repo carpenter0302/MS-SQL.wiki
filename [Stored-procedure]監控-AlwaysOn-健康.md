@@ -1,3 +1,10 @@
+在agent裡建立作業
+exec [dbo].[sp_hadr_monitor]
+@operatorname = 'DBA',
+@profile_name='tpeeapdb02_sql',
+@apname='MIM FDCDB[FAB AB]'
+
+sp_hadr_monitor 內容:
 USE [DBA]
 GO
 
